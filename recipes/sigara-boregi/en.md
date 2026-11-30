@@ -22,7 +22,7 @@ Sigara böreği takes its name from its shape: triangles of paper-thin pastry ro
 - 250 g *beyaz peynir* (Turkish white brined cheese) or feta
 - ½ bunch flat-leaf parsley, finely chopped
 - 2 tbsp finely chopped dill (optional)
-- ½ tsp *pul biber* (Turkish chilli flakes) (optional)
+- ½ tsp *pul biber* (Turkish chilli flakes; optional)
 - 2 tbsp water, for sealing
 - 500 ml (2 cups) sunflower oil, for frying
 
