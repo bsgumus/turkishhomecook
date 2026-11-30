@@ -18,6 +18,7 @@ import hashlib
 import html
 import http.server
 import json
+import os
 import re
 import shutil
 import sys
@@ -213,6 +214,15 @@ def build_method(html_text: str) -> tuple[str, list[str]]:
 
 
 # ── görseller ──────────────────────────────────────────────────────────────────
+def has_gps(path: Path) -> bool:
+    """Fotoğrafın EXIF'inde konum (GPS) bilgisi var mı?"""
+    try:
+        with Image.open(path) as image:
+            return bool(image.getexif().get_ifd(0x8825))
+    except Exception:
+        return False
+
+
 class Media:
     """Fotoğrafları WebP boylarına çevirir; telefonun yön bilgisini uygular, konum (EXIF) bilgisini atar."""
 
@@ -454,6 +464,9 @@ class SiteBuilder:
                     cover_info = self.media.process(cover, slug)
                 except Exception as exc:  # bozuk ya da desteklenmeyen dosya (ör. HEIC)
                     self.report.error(f"{rel(cover)}: görsel açılamadı ({exc}). JPG ya da PNG kullanın.")
+                if has_gps(cover):
+                    self.report.warn(f"{rel(cover)}: fotoğrafta konum (GPS) bilgisi var ve depo herkese açık; "
+                                     "Tarif Paneli'nden yüklerseniz konum silinir.")
             for lang, (meta, body) in sources.items():
                 recipe = self.make_recipe(slug, lang, meta, body, shared, sources, folder, cover_info)
                 if recipe:
@@ -693,9 +706,9 @@ class SiteBuilder:
 
     def build(self) -> Report:
         started = time.time()
-        tmp = ROOT / "_site.tmp"
-        if tmp.exists():
-            shutil.rmtree(tmp)
+        clean_stale_outputs()
+        # Her üretim kendi geçici klasörüne yazar: aynı anda çalışan iki süreç (panel + serve) birbirini bozmaz
+        tmp = ROOT / f"_site.tmp-{os.getpid()}-{time.time_ns()}"
         shutil.copytree(STATIC_DIR, tmp)
         self.out = tmp
 
@@ -800,9 +813,7 @@ class SiteBuilder:
             self.write("/CNAME", self.config["domain"] + "\n")
         self.write("/.nojekyll", "")
 
-        if OUT.exists():
-            shutil.rmtree(OUT)
-        tmp.rename(OUT)
+        swap_output(tmp)
         self.out = OUT
         self.stats = {lang: len(recipes[lang]) for lang in self.langs}
         self.elapsed = time.time() - started
@@ -842,6 +853,36 @@ class SiteBuilder:
         return ('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+
+
+def swap_output(new: Path) -> None:
+    """Yeni çıktıyı tek hamlede _site'ın yerine koyar (sunucu hiçbir an yarım klasör görmez)."""
+    trash = []
+    for attempt in range(10):
+        old = ROOT / f"_site.old-{os.getpid()}-{time.time_ns()}"
+        try:
+            if OUT.exists():
+                OUT.rename(old)
+                trash.append(old)
+            new.rename(OUT)
+            break
+        except OSError:  # başka bir süreç tam o anda değiştirdi; yeniden dene
+            time.sleep(0.05)
+    for path in trash:
+        shutil.rmtree(path, ignore_errors=True)
+    if new.exists():
+        shutil.rmtree(new, ignore_errors=True)
+
+
+def clean_stale_outputs(max_age: int = 600) -> None:
+    """Yarıda kalmış eski üretim klasörlerini temizler."""
+    now = time.time()
+    for path in [*ROOT.glob("_site.tmp*"), *ROOT.glob("_site.old-*")]:
+        try:
+            if path.is_dir() and now - path.stat().st_mtime > max_age:
+                shutil.rmtree(path, ignore_errors=True)
+        except OSError:
+            pass
 
 
 # ── komutlar ───────────────────────────────────────────────────────────────────
@@ -946,6 +987,9 @@ def main(argv: list[str]) -> None:
     command = args[0] if args else "build"
     if command in ("yeni", "new"):
         new_recipe(" ".join(args[1:]))
+    elif command in ("panel", "yonet"):
+        import panel
+        panel.main(argv[1:])
     elif command == "serve":
         serve()
     elif command == "build":

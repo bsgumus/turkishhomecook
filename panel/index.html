@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="panel-token" content="__PANEL_TOKEN__">
+<title>Tarif Paneli · Turkish Home Cook</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&family=Source+Sans+3:wght@400..700&display=swap">
+<link rel="stylesheet" href="/panel/panel.css">
+</head>
+<body>
+<header class="top">
+  <div class="kilim-band" aria-hidden="true"></div>
+  <div class="top-row">
+    <div class="brand">
+      <img src="/favicon.svg" alt="" width="30" height="30">
+      <span class="brand-name">Turkish <em>Home</em> Cook</span>
+      <span class="brand-tag">Tarif Paneli</span>
+    </div>
+    <div class="top-actions">
+      <span class="git-status" id="gitStatus">…</span>
+      <button type="button" class="btn btn-primary" id="publishBtn" disabled>Yayınla</button>
+      <button type="button" class="btn btn-ghost" id="togglePreview">Önizlemeyi gizle</button>
+      <a class="btn btn-ghost" href="/tr/" target="_blank" rel="noopener">Siteyi aç ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="layout" id="layout">
+  <aside class="sidebar">
+    <button type="button" class="btn btn-primary btn-block" id="newBtn">+ Yeni tarif</button>
+    <input type="search" id="search" class="search" placeholder="Tarif ara…" aria-label="Tarif ara">
+    <ul class="recipe-list" id="recipeList" aria-label="Tarifler"></ul>
+    <p class="sidebar-note">Kaydettiğiniz tarifler önce yalnız bu bilgisayarda görünür. Siteye çıkması için <strong>Yayınla</strong>’ya basın.</p>
+  </aside>
+
+  <main class="editor">
+    <section class="empty-state" id="emptyState">
+      <img src="/favicon.svg" alt="" width="64" height="64">
+      <h1>Hoş geldiniz</h1>
+      <p>Soldan bir tarifi seçin ya da <strong>+ Yeni tarif</strong> ile başlayın.</p>
+      <ol>
+        <li>Tarifi Türkçe yazın, fotoğrafı sürükleyip bırakın.</li>
+        <li><strong>Kaydet</strong>’e basın: sağda sitedeki hâlini görürsünüz.</li>
+        <li>Hazır olunca <strong>Yayınla</strong>: site 1-2 dakika içinde güncellenir.</li>
+      </ol>
+    </section>
+
+    <form id="form" autocomplete="off" hidden>
+      <div class="form-head">
+        <input id="f-title" class="title-input" placeholder="Tarifin adı (ör. Etli Nohut)" aria-label="Tarifin adı" required>
+        <p class="slug-row">Adres: <code>turkishhomecook.com/tr/tarifler/<span id="slugText"></span>/</code>
+          <input id="f-slug" class="slug-input" aria-label="Adres" pattern="[a-z0-9]+(-[a-z0-9]+)*" hidden>
+          <button type="button" class="link" id="slugEdit" hidden>değiştir</button>
+        </p>
+      </div>
+
+      <section class="card">
+        <h2>Genel bilgiler</h2>
+        <div class="grid">
+          <label class="field">Kategori<select id="f-category" required></select></label>
+          <label class="field">Zorluk<select id="f-difficulty">
+            <option value="easy">Kolay</option><option value="medium">Orta</option><option value="hard">Zor</option>
+          </select></label>
+          <label class="field">Tarih<input id="f-date" type="date"></label>
+          <label class="field"><span>Hazırlık <small>dk</small></span><input id="f-prep" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="field"><span>Pişirme <small>dk</small></span><input id="f-cook" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="field"><span>Bekleme <small>dk · ıslatma, soğutma</small></span><input id="f-rest" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="field">Kaç kişilik<input id="f-serves" type="number" min="0" step="1" inputmode="numeric"></label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="f-veg"> Vejetaryen</label>
+          <label><input type="checkbox" id="f-vegan"> Vegan</label>
+          <label class="draft"><input type="checkbox" id="f-draft"> Taslak <small>(yayınlansa da sitede görünmez)</small></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Fotoğraf</h2>
+        <div class="photo" id="photoDrop" tabindex="0">
+          <img id="photoImg" alt="" hidden>
+          <div class="photo-empty" id="photoEmpty">
+            <strong>Fotoğrafı buraya sürükleyin</strong>
+            <span>ya da <button type="button" class="link" id="photoPick">dosya seçin</button></span>
+            <small>JPG, PNG ya da iPhone HEIC · konum bilgisi otomatik silinir</small>
+          </div>
+          <input type="file" id="photoInput" accept="image/*,.heic,.heif" hidden>
+        </div>
+        <div class="photo-actions" id="photoActions" hidden>
+          <button type="button" class="btn btn-ghost btn-small" id="photoChange">Değiştir</button>
+          <button type="button" class="btn btn-ghost btn-small" id="photoRemove">Kaldır</button>
+        </div>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" role="tab" data-tab="tr" aria-selected="true">Türkçe</button>
+        <button type="button" class="tab" role="tab" data-tab="en" aria-selected="false">English <span class="tab-badge" id="enBadge"></span></button>
+      </div>
+
+      <section class="card lang" id="lang-tr" data-lang="tr"></section>
+
+      <section class="card lang" id="lang-en" data-lang="en" hidden>
+        <label class="switch"><input type="checkbox" id="en-enabled"> İngilizce sürümü de yayınla</label>
+        <div class="translate">
+          <p><strong>Çeviri için:</strong> “Claude için kopyala”ya basın, Claude’a yapıştırın; gelen yanıtı “Çeviriyi yapıştır” ile buraya alın. Boş bırakırsanız tarif yalnız Türkçe sitede çıkar.</p>
+          <div class="translate-buttons">
+            <button type="button" class="btn btn-ghost btn-small" id="copyClaude">Claude için kopyala</button>
+            <button type="button" class="btn btn-ghost btn-small" id="pasteOpen">Çeviriyi yapıştır</button>
+          </div>
+        </div>
+        <div id="lang-en-fields"></div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="saveBtn">Kaydet</button>
+        <span class="save-state" id="saveState"></span>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-danger btn-small" id="deleteBtn">Tarifi sil</button>
+      </div>
+      <ul class="messages" id="messages"></ul>
+    </form>
+  </main>
+
+  <section class="preview" id="previewPane" aria-label="Önizleme">
+    <div class="preview-bar">
+      <div class="seg" role="group" aria-label="Önizleme dili">
+        <button type="button" class="on" data-preview="tr">Türkçe</button>
+        <button type="button" data-preview="en">English</button>
+      </div>
+      <a id="previewOpen" href="/tr/" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+    </div>
+    <iframe id="preview" title="Sitedeki görünüm" src="about:blank"></iframe>
+    <div class="preview-empty" id="previewEmpty">Kaydettiğinizde tarif burada sitedeki hâliyle görünür.</div>
+  </section>
+</div>
+
+<dialog id="pasteDialog">
+  <form method="dialog" class="dialog-body">
+    <h2>Çeviriyi yapıştır</h2>
+    <p>Claude’un verdiği İngilizce metnin tamamını yapıştırın (baştaki <code>---</code> satırları dahil).</p>
+    <textarea id="pasteText" rows="14" placeholder="---&#10;title: …&#10;subtitle: …&#10;---&#10;&#10;## Ingredients&#10;- …"></textarea>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn btn-ghost">Vazgeç</button>
+      <button value="ok" class="btn btn-primary" id="pasteApply">Forma ekle</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="publishDialog">
+  <form method="dialog" class="dialog-body">
+    <h2>Yayınla</h2>
+    <p>Şu değişiklikler GitHub’a gönderilecek; site 1-2 dakika içinde güncellenir:</p>
+    <ul id="publishList" class="publish-list"></ul>
+    <label class="field"><span>Not <small>(isteğe bağlı)</small></span><input id="publishMessage" placeholder="Otomatik: Tarif: …"></label>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn btn-ghost">Vazgeç</button>
+      <button value="ok" class="btn btn-primary" id="publishGo">Gönder</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/panel/panel.js"></script>
+</body>
+</html>

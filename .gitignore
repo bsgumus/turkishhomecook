@@ -1,5 +1,7 @@
 _site/
-_site.tmp/
+_site.old-*/
+_site.tmp*/
 .cache/
 __pycache__/
 .DS_Store
+silinenler/

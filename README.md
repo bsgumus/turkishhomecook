@@ -24,16 +24,29 @@ recipes/
 
 Klasör adı adresin sonu olur (`turkishhomecook.com/recipes/karniyarik/`): küçük harf, Türkçe karakter yok, boşluk yerine tire.
 
-### Yol 1 — GitHub'ın sitesinden (bilgisayar ya da telefon)
+### En kolay yol — Tarif Paneli (bilgisayarda)
+
+Tarayıcıda açılan bir düzenleyici: formu doldurun, fotoğrafı sürükleyin, sağda sitedeki hâlini görün, hazır olunca tek düğmeyle yayınlayın. Dosya biçimiyle uğraşmanız gerekmez.
+
+1. Finder'da bu klasördeki **`Tarif Paneli.command`** dosyasına çift tıklayın (ya da Terminal'de `python3 panel.py`). Panel tarayıcıda `http://localhost:8966/panel/` adresinde açılır ve Terminal penceresi açık kaldıkça çalışır.
+2. **+ Yeni tarif** ile başlayın: ad, kategori, süreler. Malzemeler ve adımlar için **her satıra bir madde** yazın; grup başlığı için satırı `#` ile başlatın (`# Üzeri için`).
+3. Fotoğrafı kutuya sürükleyin (JPG, PNG ya da iPhone HEIC). Panel fotoğrafı yönüne göre döndürür, 2400 piksele küçültür ve **konum dahil bütün EXIF bilgisini siler**.
+4. **Kaydet** (ya da Cmd+S): tarif dosyaları yazılır, sağdaki önizlemede sitedeki hâlini görürsünüz. Bu aşamada hiçbir şey yayında değildir.
+5. **İngilizcesi:** English sekmesinde **Claude için kopyala** → Claude'a yapıştırın → gelen yanıtı **Çeviriyi yapıştır** ile forma alın → Kaydet. Boş bırakırsanız tarif yalnız Türkçe sitede çıkar.
+6. **Yayınla:** değişiklikler GitHub'a gönderilir; site 1-2 dakika içinde güncellenir.
+
+Panel açılırken GitHub'daki son hâli indirir; GitHub'dan yaptığınız değişiklikler kaybolmaz. Silinen tarifler ve değiştirilen fotoğraflar `silinenler/` klasörüne taşınır, oradan geri alınabilir. Panel yalnızca bu bilgisayardan açılabilir.
+
+### Yol 2 — GitHub'ın sitesinden (bilgisayar ya da telefon)
 
 1. Depoda `recipes` klasörünü açın → **Add file → Create new file**.
 2. Ad kutusuna `karniyarik/tr.md` yazın (`/` yazınca klasör kendiliğinden açılır).
 3. [`recipes/_sablon/tr.md`](recipes/_sablon/tr.md) içeriğini kopyalayıp doldurun → **Commit changes**.
 4. Aynı klasöre `en.md` ekleyin ([şablon](recipes/_sablon/en.md)). Ortak bilgiler (kategori, süreler, porsiyon) `tr.md`'den alınır; `en.md`'ye yalnız başlık, İngilizce ad, açıklama ve metin yazılır.
-5. Fotoğraf için klasörde **Add file → Upload files**; dosyanın adı `kapak.jpg` olsun.
+5. Fotoğraf için klasörde **Add file → Upload files**; dosyanın adı `kapak.jpg` olsun. Dikkat: buradan yüklenen fotoğraf olduğu gibi herkese açık depoya girer, telefonun kaydettiği konum bilgisi de onunla birlikte. Fotoğrafı panelden eklemek ya da yüklemeden önce konumu silmek daha güvenlidir.
 6. Bir iki dakika sonra site güncellenir. İlerlemeyi depodaki **Actions** sekmesinden izleyebilirsiniz.
 
-### Yol 2 — Bilgisayarda
+### Yol 3 — Bilgisayarda, dosyaları elle düzenleyerek
 
 ```bash
 python3 build.py yeni "Karnıyarık"     # recipes/karniyarik/ klasörünü şablondan açar
@@ -104,7 +117,7 @@ Sitede okur malzemelere dokunup işaretleyebilir, biten adımı soluklaştırabi
 ### Fotoğraflar
 
 - Klasöre `kapak.jpg` (ya da `.jpeg`, `.png`, `.webp`) koymanız yeterli. Site fotoğrafı üç boya küçültüp WebP'ye çevirir, paylaşım için 1200×630 bir kopya hazırlar.
-- Telefon fotoğraflarının yönü düzeltilir; **konum (GPS) ve diğer EXIF bilgileri silinir**.
+- Telefon fotoğraflarının yönü düzeltilir; sitede yayınlanan kopyalardan **konum (GPS) ve diğer EXIF bilgileri silinir**. Depodaki asıl dosyadan da silinmesi için fotoğrafı Tarif Paneli'nden ekleyin; konumlu bir fotoğraf depoya girerse `build.py` uyarı verir.
 - iPhone'un HEIC biçimi okunamaz: fotoğrafı JPG olarak gönderin (Ayarlar → Kamera → Biçimler → En Uyumlu).
 - Fotoğrafı olmayan tarifte, kategorinin kilim motifinden bir desen görünür.
 - Metnin içine adım fotoğrafı: `![Hamuru ince açın](adim-1.jpg)` — dosya aynı klasörde olmalı.
@@ -146,4 +159,7 @@ Kategori adları, motif açıklamaları ve sıralama [`site.yml`](site.yml)'de; 
 | `templates/` | Sayfa şablonları (Jinja2), motifler, madalyon |
 | `static/` | CSS, JavaScript, simgeler, paylaşım görselleri |
 | `build.py` | Siteyi üreten betik (`build`, `serve`, `yeni`) |
+| `panel.py`, `panel/` | Tarif Paneli: tarayıcıda tarif yazma, fotoğraf ekleme, yayınlama (`python3 panel.py`) |
+| `Tarif Paneli.command` | Paneli Finder'dan çift tıklayarak açar |
+| `silinenler/` | Panelden silinen tarifler ve eski fotoğraflar (depoya girmez) |
 | `tools/gorseller.py` | Paylaşım görsellerini ve simgeleri yeniden üretir (Chrome gerekir) |
