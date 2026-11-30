@@ -1,0 +1,131 @@
+# Arayüz metinleri. {n} gibi alanlar sayfada sayıyla değiştirilir.
+
+en:
+  skip: Skip to content
+  tagline: Traditional Turkish recipes from a home kitchen
+  home_title: Turkish Home Cook — traditional Turkish recipes from a home kitchen
+  home_description: Traditional Turkish recipes as they are cooked at home, step by step — soups, olive-oil dishes, pilafs, börek, meze and desserts.
+  nav_label: Main menu
+  nav_recipes: Recipes
+  nav_about: About
+  nav_search: Search recipes
+  hero_eyebrow_tr: Ev yemekleri
+  hero_eyebrow: Home cooking
+  hero_title: Traditional Turkish recipes, the way they’re cooked at home
+  hero_lead: Step-by-step recipes for the dishes Turkish families cook every day — from red lentil soup to rice pudding.
+  search_label: Search for a recipe or an ingredient
+  search_placeholder: Lentils, aubergine, börek…
+  search_button: Search
+  categories_title: Browse by category
+  latest_title: Latest recipes
+  view_all: All recipes
+  all: All
+  all_recipes: All recipes
+  recipes_lead: Every recipe on the site, newest first. Search by dish or ingredient, or pick a category.
+  recipe_one: "{n} recipe"
+  recipe_other: "{n} recipes"
+  category: Category
+  motif: Motif
+  no_results: No recipes match your search yet. Try another dish or ingredient.
+  prep: Prep
+  cook: Cook
+  rest: Resting
+  serves: Serves
+  serves_value: "{n}"
+  makes: Makes
+  difficulty: Difficulty
+  easy: Easy
+  medium: Medium
+  hard: Hard
+  min: min
+  hr: hr
+  tag_vegetarian: Vegetarian
+  tag_vegan: Vegan
+  draft: Draft
+  ingredients: Ingredients
+  method: Method
+  tips: Tips
+  ing_hint: Tap an ingredient to tick it off.
+  step_hint: Tap a step once it’s done.
+  print: Print
+  keep_awake: Keep screen on
+  share: Share
+  link_copied: Link copied
+  pronunciation: How to say it
+  measures_note: "Measures: 1 cup = 240 ml · 1 tbsp = 15 ml · 1 tsp = 5 ml."
+  more_in: "More {category}"
+  more_recipes: More recipes
+  breadcrumb: Breadcrumb
+  cuisine: Turkish
+  yield_servings: "{n} servings"
+  motifs_title: The motifs
+  motifs_intro: Every category on this site carries a motif from Anatolian kilims — flat-woven rugs whose patterns have carried wishes and meanings for centuries.
+  footer_motifs: Motifs inspired by Anatolian kilims.
+  not_found_title: Page not found
+  not_found_text: This page seems to have gone cold. The recipes are still warm, though.
+  back_home: Go to the home page
+
+tr:
+  skip: İçeriğe geç
+  tagline: Evde pişen geleneksel Türk yemekleri
+  home_title: Turkish Home Cook — evde pişen geleneksel Türk yemekleri
+  home_description: Evde nasıl pişiyorsa öyle, adım adım geleneksel Türk yemekleri — çorbalar, zeytinyağlılar, pilavlar, börekler, mezeler ve tatlılar.
+  nav_label: Ana menü
+  nav_recipes: Tarifler
+  nav_about: Hakkında
+  nav_search: Tarif ara
+  hero_eyebrow_tr: Ev yemekleri
+  hero_eyebrow: Geleneksel tarifler
+  hero_title: Evde nasıl pişiyorsa öyle, geleneksel Türk yemekleri
+  hero_lead: Mercimek çorbasından sütlaca, Türk evlerinde her gün pişen yemeklerin adım adım tarifleri.
+  search_label: Tarif ya da malzeme arayın
+  search_placeholder: Mercimek, patlıcan, börek…
+  search_button: Ara
+  categories_title: Kategoriler
+  latest_title: Son eklenen tarifler
+  view_all: Tüm tarifler
+  all: Tümü
+  all_recipes: Tüm tarifler
+  recipes_lead: Sitedeki bütün tarifler, en yenisi başta. Yemek ya da malzeme adıyla arayın veya bir kategori seçin.
+  recipe_one: "{n} tarif"
+  recipe_other: "{n} tarif"
+  category: Kategori
+  motif: Motif
+  no_results: Aramanıza uyan bir tarif henüz yok. Başka bir yemek ya da malzeme deneyin.
+  prep: Hazırlık
+  cook: Pişirme
+  rest: Bekleme
+  serves: Porsiyon
+  serves_value: "{n} kişilik"
+  makes: Miktar
+  difficulty: Zorluk
+  easy: Kolay
+  medium: Orta
+  hard: Zor
+  min: dk
+  hr: sa
+  tag_vegetarian: Vejetaryen
+  tag_vegan: Vegan
+  draft: Taslak
+  ingredients: Malzemeler
+  method: Hazırlanışı
+  tips: Püf noktaları
+  ing_hint: Hazırladığınız malzemeye dokunup işaretleyin.
+  step_hint: Biten adıma dokunun.
+  print: Yazdır
+  keep_awake: Ekran açık kalsın
+  share: Paylaş
+  link_copied: Bağlantı kopyalandı
+  pronunciation: Okunuşu
+  measures_note: "Ölçüler: 1 su bardağı = 200 ml · 1 çay bardağı = 100 ml · 1 yemek kaşığı = 15 ml · 1 tatlı kaşığı = 10 ml · 1 çay kaşığı = 5 ml."
+  more_in: "Diğer {category}"
+  more_recipes: Başka tarifler
+  breadcrumb: Sayfa yolu
+  cuisine: Türk
+  yield_servings: "{n} kişilik"
+  motifs_title: Motifler
+  motifs_intro: Sitedeki her kategori bir Anadolu kilim motifi taşır. Kilimlerde her motif yüzyıllardır bir dileği, bir anlamı dokur.
+  footer_motifs: Motifler Anadolu kilimlerinden esinlenmiştir.
+  not_found_title: Sayfa bulunamadı
+  not_found_text: Aradığınız sayfa soğumuş görünüyor; tarifler ise hâlâ sıcak.
+  back_home: Ana sayfaya dön

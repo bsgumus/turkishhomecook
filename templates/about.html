@@ -1,0 +1,22 @@
+{% extends "page.html" %}
+{% from "partials/macros.html" import motif, cvars %}
+{% block after %}
+<section class="section motif-legend">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('motifs_title') }}</h2></div>
+    <p class="lead narrow-text">{{ t('motifs_intro') }}</p>
+    <ul class="legend-grid">
+      {% for c in all_categories %}
+      <li style="{{ cvars(c) }}">
+        <div class="legend-mark">{{ motif(c.motif) }}</div>
+        <div>
+          <h3 lang="tr">{{ c.motif_name }}</h3>
+          <p>{{ c.meaning }}</p>
+          {% if c.count %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}<span class="muted">{{ c.name }}</span>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

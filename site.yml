@@ -1,0 +1,115 @@
+# Turkish Home Cook — site ayarları
+
+title: Turkish Home Cook
+url: https://turkishhomecook.com
+domain: turkishhomecook.com      # GitHub Pages için CNAME dosyasına yazılır
+base_path: ""                    # site alt klasörde yayınlanacaksa örn. "/turkishhomecook"
+author: Turkish Home Cook        # Google'ın tarif bilgisindeki yazar adı
+default_lang: en
+
+languages:
+  en:
+    name: English
+    short: EN
+    locale: en_GB
+    prefix: ""                   # İngilizce sayfalar sitenin kökünde: /recipes/...
+    paths: {recipes: recipes, category: category}
+  tr:
+    name: Türkçe
+    short: TR
+    locale: tr_TR
+    prefix: tr                   # Türkçe sayfalar /tr/ altında: /tr/tarifler/...
+    paths: {recipes: tarifler, category: kategori}
+
+# Kategoriler sitede bu sırayla görünür.
+#   key    → tarif dosyasındaki "category:" değeri
+#   motif  → templates/partials/sprite.html içindeki çizim (m-<motif>)
+#   color  → static/css/site.css içindeki renk (--<color> ve --<color>-tint)
+categories:
+  - key: corbalar
+    slug: {en: soups, tr: corbalar}
+    name: {en: Soups, tr: Çorbalar}
+    motif: su-yolu
+    motif_name: {en: "Su Yolu · Water Path", tr: Su Yolu}
+    meaning:
+      en: The path of water — life, flow and plenty. Fitting for the soup that opens every Turkish meal.
+      tr: Suyun yolu; hayatın, akışın ve bolluğun simgesi. Her sofrayı açan çorbalara yakışır.
+    color: indigo
+    schema: Soup
+
+  - key: ana-yemekler
+    slug: {en: mains, tr: ana-yemekler}
+    name: {en: Mains, tr: Ana Yemekler}
+    motif: kocboynuzu
+    motif_name: {en: "Koçboynuzu · Ram's Horn", tr: Koçboynuzu}
+    meaning:
+      en: Strength, courage and fertility — for the hearty dishes at the centre of the table.
+      tr: Güç, yiğitlik ve bereketin simgesi; sofranın baş köşesindeki yemekler için.
+    color: red
+    schema: Main course
+
+  - key: zeytinyaglilar
+    slug: {en: olive-oil-dishes, tr: zeytinyaglilar}
+    name: {en: Olive Oil Dishes, tr: Zeytinyağlılar}
+    motif: hayat-agaci
+    motif_name: {en: "Hayat Ağacı · Tree of Life", tr: Hayat Ağacı}
+    meaning:
+      en: Life and continuity, like the olive tree whose oil gives these dishes their name.
+      tr: Hayatın ve sonsuzluğun simgesi; adını zeytinyağından alan yemekler gibi.
+    color: olive
+    schema: Side dish
+
+  - key: pilavlar
+    slug: {en: pilafs, tr: pilavlar}
+    name: {en: Pilafs, tr: Pilavlar}
+    motif: elibelinde
+    motif_name: {en: "Elibelinde · Hands on Hips", tr: Elibelinde}
+    meaning:
+      en: Home, motherhood and abundance — a pot of pilaf with enough for everyone.
+      tr: Evin, anneliğin ve bereketin simgesi; herkese yetecek bir tencere pilav.
+    color: saffron
+    schema: Side dish
+
+  - key: hamur-isleri
+    slug: {en: breads-pastries, tr: hamur-isleri}
+    name: {en: Breads & Pastries, tr: Hamur İşleri}
+    motif: basak
+    motif_name: {en: "Başak · Wheat Ear", tr: Başak}
+    meaning:
+      en: Wheat, bread and plenty — where every dough begins.
+      tr: Buğdayın, ekmeğin ve bolluğun simgesi; her hamurun başladığı yer.
+    color: walnut
+    schema: Pastry
+
+  - key: mezeler
+    slug: {en: meze-salads, tr: mezeler}
+    name: {en: Meze & Salads, tr: Mezeler ve Salatalar}
+    motif: goz
+    motif_name: {en: "Göz · Eye", tr: Göz}
+    meaning:
+      en: Protection from the evil eye — for the small plates everyone reaches for first.
+      tr: Nazardan korunmanın simgesi; herkesin ilk uzandığı küçük tabaklar için.
+    color: turquoise
+    schema: Appetizer
+
+  - key: kahvaltiliklar
+    slug: {en: breakfast, tr: kahvaltiliklar}
+    name: {en: Breakfast, tr: Kahvaltılıklar}
+    motif: kus
+    motif_name: {en: "Kuş · Bird", tr: Kuş}
+    meaning:
+      en: Joy and good news — the way a Turkish breakfast starts the day.
+      tr: Sevincin ve güzel haberin simgesi; güne kahvaltıyla başlamak gibi.
+    color: orange
+    schema: Breakfast
+
+  - key: tatlilar
+    slug: {en: desserts, tr: tatlilar}
+    name: {en: Desserts, tr: Tatlılar}
+    motif: yildiz
+    motif_name: {en: "Yıldız · Star", tr: Yıldız}
+    meaning:
+      en: Happiness and good fortune — a sweet ending to the meal.
+      tr: Mutluluğun ve talihin simgesi; sofraya tatlı bir son.
+    color: rose
+    schema: Dessert

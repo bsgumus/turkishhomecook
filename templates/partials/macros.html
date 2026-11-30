@@ -1,0 +1,45 @@
+{% macro motif(name, cls='motif') -%}
+<svg class="{{ cls }}" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#m-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro icon(name) -%}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro cvars(c) -%}
+--c: var(--{{ c.color }}); --tint: var(--{{ c.color }}-tint)
+{%- endmacro %}
+
+{# Fotoğrafı olmayan tarifin yerine kilim deseni #}
+{% macro placeholder(c) -%}
+<svg class="ph" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect class="ph-bg" width="400" height="300"/>
+  <rect width="400" height="300" fill="url(#pat-{{ c.key }})"/>
+  <path class="ph-tile" d="M200 58l92 92-92 92-92-92z"/>
+  <path class="ph-ring" d="M200 76l74 74-74 74-74-74z"/>
+  <use class="ph-motif" href="#m-{{ c.motif }}" x="170" y="120" width="60" height="60"/>
+</svg>
+{%- endmacro %}
+
+{% macro photo(img, alt, sizes, eager=false) -%}
+<img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ sizes }}" width="{{ img.w }}" height="{{ img.h }}" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}
+
+{% macro card(r, fmt_time, t) -%}
+<a class="card" href="{{ r.url }}" style="{{ cvars(r.category) }}">
+  <div class="card-media">
+    {% if r.image %}{{ photo(r.image, r.title, '(min-width: 1100px) 360px, (min-width: 640px) 45vw, 92vw') }}{% else %}{{ placeholder(r.category) }}{% endif %}
+  </div>
+  <div class="card-body">
+    <span class="card-cat">{{ motif(r.category.motif, 'mini') }}{{ r.category.name }}</span>
+    <h3 class="card-title" lang="tr">{{ r.title }}</h3>
+    {% if r.subtitle %}<p class="card-sub">{{ r.subtitle }}</p>{% endif %}
+    <p class="card-meta">
+      <span>{{ fmt_time(r.active) }}</span>
+      {% if r.difficulty %}<span>{{ t(r.difficulty) }}</span>{% endif %}
+      {% for tag in r.tags %}<span class="card-tag">{{ t('tag_' ~ tag) }}</span>{% endfor %}
+      {% if r.draft %}<span class="card-tag card-tag--draft">{{ t('draft') }}</span>{% endif %}
+    </p>
+  </div>
+</a>
+{%- endmacro %}

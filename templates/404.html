@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import motif %}
+{% block main %}
+<section class="not-found wrap narrow">
+  <div class="nf-mark">{{ motif('goz') }}</div>
+  <h1>{{ t('not_found_title') }}</h1>
+  <p class="lead">{{ t('not_found_text') }}</p>
+  <p><a class="button" href="{{ home_url }}">{{ t('back_home') }}</a></p>
+  {% if tr_home %}
+  <div class="nf-alt" lang="tr">
+    <p><strong>Sayfa bulunamadı.</strong> Aradığınız sayfa soğumuş görünüyor; tarifler ise hâlâ sıcak.</p>
+    <p><a href="{{ tr_home }}">Türkçe ana sayfaya git</a></p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import card, motif, cvars, icon, placeholder, photo %}
+{% block head %}
+<script type="application/ld+json">{{ jsonld }}</script>
+{% endblock %}
+{% block main %}
+<article class="recipe" style="{{ cvars(r.category) }}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="{{ t('breadcrumb') }}">
+      <a href="{{ recipes_url }}">{{ t('nav_recipes') }}</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ r.category.url }}">{{ r.category.name }}</a>
+    </nav>
+
+    <header class="recipe-head">
+      <div class="recipe-title">
+        <p class="recipe-cat">{{ motif(r.category.motif, 'mini') }}{{ r.category.name }}</p>
+        <h1 lang="tr">{{ r.title }}</h1>
+        {% if r.subtitle %}<p class="recipe-sub">{{ r.subtitle }}</p>{% endif %}
+        {% if r.pronunciation %}<p class="say"><span>{{ t('pronunciation') }}:</span> {{ r.pronunciation }}</p>{% endif %}
+        <div class="intro prose">{{ r.intro_html }}</div>
+        {% if r.tags or r.draft %}
+        <p class="tags">
+          {% for tag in r.tags %}<span class="tag">{{ t('tag_' ~ tag) }}</span>{% endfor %}
+          {% if r.draft %}<span class="tag tag--draft">{{ t('draft') }}</span>{% endif %}
+        </p>
+        {% endif %}
+      </div>
+      <figure class="recipe-media">
+        {% if r.image %}{{ photo(r.image, r.title, '(min-width: 900px) 540px, 92vw', eager=true) }}{% else %}{{ placeholder(r.category) }}{% endif %}
+      </figure>
+    </header>
+
+    <dl class="facts">
+      {% if r.prep %}<div><dt>{{ t('prep') }}</dt><dd>{{ fmt_time(r.prep) }}</dd></div>{% endif %}
+      {% if r.cook %}<div><dt>{{ t('cook') }}</dt><dd>{{ fmt_time(r.cook) }}</dd></div>{% endif %}
+      {% if r.rest %}<div><dt>{{ t('rest') }}</dt><dd>{{ fmt_time(r.rest) }}</dd></div>{% endif %}
+      {% if r.serves %}<div><dt>{{ t('serves') }}</dt><dd>{{ t('serves_value', n=r.serves) }}</dd></div>{% endif %}
+      {% if r.yield_text %}<div><dt>{{ t('makes') }}</dt><dd>{{ r.yield_text }}</dd></div>{% endif %}
+      {% if r.difficulty %}<div><dt>{{ t('difficulty') }}</dt><dd>{{ t(r.difficulty) }}</dd></div>{% endif %}
+    </dl>
+
+    <div class="tools">
+      <button type="button" class="tool" data-print>{{ icon('print') }}<span>{{ t('print') }}</span></button>
+      <button type="button" class="tool" data-wake aria-pressed="false" hidden>{{ icon('sun') }}<span>{{ t('keep_awake') }}</span></button>
+      <button type="button" class="tool" data-share data-copied="{{ t('link_copied') }}">{{ icon('share') }}<span>{{ t('share') }}</span></button>
+    </div>
+
+    <div class="recipe-body">
+      <aside class="ingredients" aria-labelledby="h-ing">
+        <h2 id="h-ing">{{ t('ingredients') }}</h2>
+        <p class="hint">{{ t('ing_hint') }}</p>
+        {{ r.ingredients_html }}
+      </aside>
+      <div class="method">
+        <h2>{{ t('method') }}</h2>
+        <p class="hint">{{ t('step_hint') }}</p>
+        {{ r.method_html }}
+        {% if r.tips_html %}
+        <aside class="tips">
+          <h2>{{ motif('goz', 'mini') }}{{ t('tips') }}</h2>
+          {{ r.tips_html }}
+        </aside>
+        {% endif %}
+        {% for s in r.extras %}
+        <section class="prose extra"><h2>{{ s.title }}</h2>{{ s.html }}</section>
+        {% endfor %}
+        <p class="measures">{{ t('measures_note') }}</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+{% if related %}
+<section class="section related">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{% if related_same %}{{ t('more_in', category=r.category.name) }}{% else %}{{ t('more_recipes') }}{% endif %}</h2>
+      <a class="more" href="{{ recipes_url }}">{{ t('view_all') }} {{ icon('arrow') }}</a>
+    </div>
+    <ul class="card-grid">
+      {% for x in related %}<li>{{ card(x, fmt_time, t) }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

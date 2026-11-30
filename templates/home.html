@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import card, motif, cvars, icon %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow"><span lang="tr">{{ t('hero_eyebrow_tr') }}</span> · {{ t('hero_eyebrow') }}</p>
+      <h1>{{ t('hero_title') }}</h1>
+      <p class="lead">{{ t('hero_lead') }}</p>
+      <form class="search" action="{{ recipes_url }}" method="get" role="search">
+        <label class="visually-hidden" for="hero-q">{{ t('search_label') }}</label>
+        {{ icon('search') }}
+        <input id="hero-q" name="q" type="search" placeholder="{{ t('search_placeholder') }}" autocomplete="off" enterkeyhint="search">
+        <button type="submit">{{ t('search_button') }}</button>
+      </form>
+    </div>
+    <div class="hero-art">{% include "partials/medallion.html" %}</div>
+  </div>
+</section>
+
+{% if categories %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ t('categories_title') }}</h2></div>
+    <ul class="cat-grid">
+      {% for c in categories %}
+      <li>
+        <a class="cat-card" href="{{ c.url }}" style="{{ cvars(c) }}">
+          {{ motif(c.motif) }}
+          <span class="cat-name">{{ c.name }}</span>
+          <span class="cat-count">{{ count_label(c.count) }}</span>
+          {{ motif(c.motif, 'cat-ghost') }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ t('latest_title') }}</h2>
+      <a class="more" href="{{ recipes_url }}">{{ t('view_all') }} {{ icon('arrow') }}</a>
+    </div>
+    <ul class="card-grid">
+      {% for r in latest %}<li>{{ card(r, fmt_time, t) }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

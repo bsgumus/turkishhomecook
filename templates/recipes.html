@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import card, motif, cvars, icon %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    {% if cat %}
+    <div class="cat-hero" style="{{ cvars(cat) }}">
+      <div class="cat-hero-mark">{{ motif(cat.motif) }}</div>
+      <div>
+        <p class="eyebrow">{{ t('category') }} · {{ count_label(cat.count) }}</p>
+        <h1>{{ cat.name }}</h1>
+        <p class="motif-note"><strong lang="tr">{{ cat.motif_name }}</strong> — {{ cat.meaning }}</p>
+      </div>
+    </div>
+    {% else %}
+    <h1>{{ t('all_recipes') }}</h1>
+    <p class="lead">{{ t('recipes_lead') }}</p>
+    <form class="search search--inline" action="{{ recipes_url }}" method="get" role="search">
+      <label class="visually-hidden" for="ara">{{ t('search_label') }}</label>
+      {{ icon('search') }}
+      <input id="ara" name="q" type="search" placeholder="{{ t('search_placeholder') }}" autocomplete="off" enterkeyhint="search" data-filter>
+    </form>
+    {% endif %}
+    <nav class="chips" aria-label="{{ t('category') }}">
+      <a href="{{ recipes_url }}"{% if not cat %} aria-current="page"{% endif %}>{{ t('all') }}</a>
+      {% for c in categories %}
+      <a href="{{ c.url }}" style="{{ cvars(c) }}"{% if cat and c.key == cat.key %} aria-current="page"{% endif %}>{{ motif(c.motif, 'mini') }}{{ c.name }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+
+<section class="wrap list-body">
+  <ul class="card-grid" data-cards>
+    {% for r in recipes %}
+    <li data-search="{{ r.search }}">{{ card(r, fmt_time, t) }}</li>
+    {% endfor %}
+  </ul>
+  <p class="empty" data-empty hidden>{{ t('no_results') }}</p>
+</section>
+{% endblock %}
