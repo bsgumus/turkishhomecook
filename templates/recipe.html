@@ -42,7 +42,7 @@
 
     <div class="tools">
       <button type="button" class="tool" data-print>{{ icon('print') }}<span>{{ t('print') }}</span></button>
-      <button type="button" class="tool" data-wake aria-pressed="false" hidden>{{ icon('sun') }}<span>{{ t('keep_awake') }}</span></button>
+      <button type="button" class="tool" data-wake data-denied="{{ t('keep_awake_denied') }}" aria-pressed="false" hidden>{{ icon('sun') }}<span>{{ t('keep_awake') }}</span></button>
       <button type="button" class="tool" data-share data-copied="{{ t('link_copied') }}">{{ icon('share') }}<span>{{ t('share') }}</span></button>
     </div>
 

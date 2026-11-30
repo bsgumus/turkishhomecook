@@ -36,7 +36,12 @@
         lock = sentinel;
         setState(true);
         lock.addEventListener("release", function () { if (!wanted) setState(false); });
-      }).catch(function () { wanted = false; setState(false); });
+      }).catch(function () {
+        // Bazı tarayıcılar (uygulama içi tarayıcılar vb.) izin vermez: okura söyle
+        if (wanted && wakeButton.dataset.denied) toast(wakeButton.dataset.denied);
+        wanted = false;
+        setState(false);
+      });
     };
     wakeButton.hidden = false;
     wakeButton.addEventListener("click", function () {

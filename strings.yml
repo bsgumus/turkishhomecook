@@ -49,6 +49,7 @@ en:
   step_hint: Tap a step once it’s done.
   print: Print
   keep_awake: Keep screen on
+  keep_awake_denied: This browser doesn’t allow keeping the screen on.
   share: Share
   link_copied: Link copied
   pronunciation: How to say it
@@ -114,6 +115,7 @@ tr:
   step_hint: Biten adıma dokunun.
   print: Yazdır
   keep_awake: Ekran açık kalsın
+  keep_awake_denied: Bu tarayıcı ekranın açık kalmasına izin vermiyor.
   share: Paylaş
   link_copied: Bağlantı kopyalandı
   pronunciation: Okunuşu
